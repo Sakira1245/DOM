@@ -50,6 +50,330 @@
             </div>
         </div>
     </section>
+
+    <!-- divider -->
+    <section class="mx-auto container pt-[35px] sm:px-6 px-6">
+        <div class="border border-[#E6E7E9]">
+
+        </div>
+    </section>
+
+    <!-- available jobs section + mobile responsive -->
+    <section class="mx-auto container mt-[30px] sm:px-6 px-6">
+
+        <!-- headline -->
+        <div class="header grid grid-cols-2 align-middle">
+            <h3 class="justify-self-start text-[#002C5C] font-semibold text-[20px]">Available Jobs</h3>
+            <p class="justify-self-end text-[#64748B] font-medium text-base"> <span id="job-count">8</span> jobs</p>
+        </div>
+
+        <!-- buttons -->
+        <div class="buttons flex gap-2 mt-6">
+            <button onclick="allStatus()" id="all-btn"
+                class="btn bg-[#3B82F6] text-white font-semibold px-9 ">All</button>
+            <button onclick="interviewStatus()" id="interview-btn"
+                class="btn bg-white text-[#64748B] font-medium ">Interview</button>
+            <button onclick="rejectStatus()" id="reject-btn"
+                class="btn bg-white text-[#64748B] font-medium ">Rejected</button>
+        </div>
+
+        <!-- jobs section -->
+        <div id="jobs-container" class="mt-4 pb-14">
+            <div class="job bg-white p-6 mt-4 rounded-lg">
+                <div class="job-description flex justify-between items-end align-middle">
+                    <div class="job-title">
+                        <h3 class="text-[#002C5C] font-semibold text-lg">Mobile First Corp</h3>
+                        <p class="font-normal text-[#64748B] text-base">React Native Developer</p>
+                    </div>
+
+                    <!-- delete button -->
+                    <div class="delete">
+                        <button onclick="deleteJob(this)" class=" btn btn-circle bg-white">
+                            <svg xmlns="http://www.w3.org/2000/svg" height="14" width="12.25"
+                                viewBox="0 0 448 512"><!--!Font Awesome Free v7.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free Copyright 2026 Fonticons, Inc.-->
+                                <path fill="#64748b"
+                                    d="M166.2-16c-13.3 0-25.3 8.3-30 20.8L120 48 24 48C10.7 48 0 58.7 0 72S10.7 96 24 96l400 0c13.3 0 24-10.7 24-24s-10.7-24-24-24l-96 0-16.2-43.2C307.1-7.7 295.2-16 281.8-16L166.2-16zM32 144l0 304c0 35.3 28.7 64 64 64l256 0c35.3 0 64-28.7 64-64l0-304-48 0 0 304c0 8.8-7.2 16-16 16L96 464c-8.8 0-16-7.2-16-16l0-304-48 0zm160 72c0-13.3-10.7-24-24-24s-24 10.7-24 24l0 176c0 13.3 10.7 24 24 24s24-10.7 24-24l0-176zm112 0c0-13.3-10.7-24-24-24s-24 10.7-24 24l0 176c0 13.3 10.7 24 24 24s24-10.7 24-24l0-176z" />
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+                <p class="font-normal text-[#64748B] text-sm mt-5">Remote • Full-time • $130,000 - $175,000</p>
+                <button class="no-btn btn font-medium text-[#002C5C] bg-[#EEF4FF] mt-5 text-sm border-none">
+                    NOT APPLIED
+                </button>
+                <!-- <button class="btn font-medium text-[#10B981] bg-[#10b98120] border border-[#10B981] mt-5 text-sm">
+                    INTERVIEW
+                </button> -->
+                <p class="font-normal text-[#323B49] text-sm mt-2">Build cross-platform mobile applications using React
+                    Native. Work on products used by millions of users worldwide.</p>
+                <div class="buttons grid grid-flow-col justify-start auto-cols-max gap-2 mt-5">
+                    <button onclick="setInterview(this)"
+                        class="interview-btn btn hover:bg-[#10B981] hover:text-white border border-[#10B981] text-[#10B981] font-semibold px-3 bg-white">INTERVIEW</button>
+                    <button onclick="setReject(this)"
+                        class="reject-btn btn hover:bg-[#EF4444] hover:text-white border border-[#EF4444] text-[#EF4444] font-semibold px-3 bg-white">REJECTED</button>
+                </div>
+            </div>
+            <div class="job bg-white p-6 mt-4 rounded-lg">
+                <div class="job-description flex justify-between items-end align-middle">
+                    <div class="job-title">
+                        <h3 class="text-[#002C5C] font-semibold text-lg">WebFlow Agency</h3>
+                        <p class="font-normal text-[#64748B] text-base">Web Designer & Developer</p>
+                    </div>
+
+                    <!-- delete button -->
+                    <div class="delete">
+                        <button onclick="deleteJob(this)" class="btn btn-circle bg-white">
+                            <svg xmlns="http://www.w3.org/2000/svg" height="14" width="12.25"
+                                viewBox="0 0 448 512"><!--!Font Awesome Free v7.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free Copyright 2026 Fonticons, Inc.-->
+                                <path fill="#64748b"
+                                    d="M166.2-16c-13.3 0-25.3 8.3-30 20.8L120 48 24 48C10.7 48 0 58.7 0 72S10.7 96 24 96l400 0c13.3 0 24-10.7 24-24s-10.7-24-24-24l-96 0-16.2-43.2C307.1-7.7 295.2-16 281.8-16L166.2-16zM32 144l0 304c0 35.3 28.7 64 64 64l256 0c35.3 0 64-28.7 64-64l0-304-48 0 0 304c0 8.8-7.2 16-16 16L96 464c-8.8 0-16-7.2-16-16l0-304-48 0zm160 72c0-13.3-10.7-24-24-24s-24 10.7-24 24l0 176c0 13.3 10.7 24 24 24s24-10.7 24-24l0-176zm112 0c0-13.3-10.7-24-24-24s-24 10.7-24 24l0 176c0 13.3 10.7 24 24 24s24-10.7 24-24l0-176z" />
+                            </svg>
+                        </button>
+                    </div>
+
+                </div>
+                <p class="font-normal text-[#64748B] text-sm mt-5">Los Angeles, CA
+                    •
+                    Part-time
+                    •
+                    $80,000 - $120,000</p>
+                <button class="no-btn btn font-medium text-[#002C5C] bg-[#EEF4FF] mt-5 text-sm border-none">
+                    NOT APPLIED
+                </button>
+                <!-- <button class="btn font-medium text-[#10B981] bg-[#10b98120] border border-[#10B981] mt-5 text-sm">
+                    INTERVIEW
+                </button> -->
+                <p class="font-normal text-[#323B49] text-sm mt-2">Build cross-platform mobile applications using React
+                    Native. Work on products used by millions of users worldwide.</p>
+                <div class="buttons grid grid-flow-col justify-start auto-cols-max gap-2 mt-5">
+                    <button onclick="setInterview(this)"
+                        class="interview-btn btn hover:bg-[#10B981] hover:text-white border border-[#10B981] text-[#10B981] font-semibold px-3 bg-white">INTERVIEW</button>
+                    <button onclick="setReject(this)"
+                        class="reject-btn btn hover:bg-[#EF4444] hover:text-white border border-[#EF4444] text-[#EF4444] font-semibold px-3 bg-white">REJECTED</button>
+                </div>
+            </div>
+            <div class="job bg-white p-6 mt-4 rounded-lg">
+                <div class="job-description flex justify-between items-end align-middle">
+                    <div class="job-title">
+                        <h3 class="text-[#002C5C] font-semibold text-lg">DataViz Solutions</h3>
+                        <p class="font-normal text-[#64748B] text-base">Data Visualization Specialist</p>
+                    </div>
+                    <!-- delete button -->
+                    <div class="delete">
+                        <button onclick="deleteJob(this)" class="btn btn-circle bg-white">
+                            <svg xmlns="http://www.w3.org/2000/svg" height="14" width="12.25"
+                                viewBox="0 0 448 512"><!--!Font Awesome Free v7.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free Copyright 2026 Fonticons, Inc.-->
+                                <path fill="#64748b"
+                                    d="M166.2-16c-13.3 0-25.3 8.3-30 20.8L120 48 24 48C10.7 48 0 58.7 0 72S10.7 96 24 96l400 0c13.3 0 24-10.7 24-24s-10.7-24-24-24l-96 0-16.2-43.2C307.1-7.7 295.2-16 281.8-16L166.2-16zM32 144l0 304c0 35.3 28.7 64 64 64l256 0c35.3 0 64-28.7 64-64l0-304-48 0 0 304c0 8.8-7.2 16-16 16L96 464c-8.8 0-16-7.2-16-16l0-304-48 0zm160 72c0-13.3-10.7-24-24-24s-24 10.7-24 24l0 176c0 13.3 10.7 24 24 24s24-10.7 24-24l0-176zm112 0c0-13.3-10.7-24-24-24s-24 10.7-24 24l0 176c0 13.3 10.7 24 24 24s24-10.7 24-24l0-176z" />
+                            </svg>
+                        </button>
+                    </div>
+
+                </div>
+                <p class="font-normal text-[#64748B] text-sm mt-5">Boston, MA
+                    •
+                    Full-time
+                    •
+                    $125,000 - $165,000</p>
+                <button class="no-btn btn font-medium text-[#002C5C] bg-[#EEF4FF] mt-5 text-sm border-none">
+                    NOT APPLIED
+                </button>
+                <p class="font-normal text-[#323B49] text-sm mt-2">Transform complex data into compelling
+                    visualizations. Required skills: D3.js, React, and strong analytical thinking.
+                </p>
+                <div class="buttons grid grid-flow-col justify-start auto-cols-max gap-2 mt-5">
+                    <button onclick="setInterview(this)"
+                        class="interview-btn btn hover:bg-[#10B981] hover:text-white border border-[#10B981] text-[#10B981] font-semibold px-3 bg-white">INTERVIEW</button>
+                    <button onclick="setReject(this)"
+                        class="btn hover:bg-[#EF4444] hover:text-white border border-[#EF4444] text-[#EF4444] font-semibold px-3 bg-white">REJECTED</button>
+                </div>
+            </div>
+            <div class="job bg-white p-6 mt-4 rounded-lg">
+                <div class="job-description flex justify-between items-end align-middle">
+                    <div class="job-title">
+                        <h3 class="text-[#002C5C] font-semibold text-lg">CloudFirst Inc</h3>
+                        <p class="font-normal text-[#64748B] text-base">Backend Developer</p>
+                    </div>
+
+                    <!-- delete button -->
+                    <div class="delete">
+                        <button onclick="deleteJob(this)" class="btn btn-circle bg-white">
+                            <svg xmlns="http://www.w3.org/2000/svg" height="14" width="12.25"
+                                viewBox="0 0 448 512"><!--!Font Awesome Free v7.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free Copyright 2026 Fonticons, Inc.-->
+                                <path fill="#64748b"
+                                    d="M166.2-16c-13.3 0-25.3 8.3-30 20.8L120 48 24 48C10.7 48 0 58.7 0 72S10.7 96 24 96l400 0c13.3 0 24-10.7 24-24s-10.7-24-24-24l-96 0-16.2-43.2C307.1-7.7 295.2-16 281.8-16L166.2-16zM32 144l0 304c0 35.3 28.7 64 64 64l256 0c35.3 0 64-28.7 64-64l0-304-48 0 0 304c0 8.8-7.2 16-16 16L96 464c-8.8 0-16-7.2-16-16l0-304-48 0zm160 72c0-13.3-10.7-24-24-24s-24 10.7-24 24l0 176c0 13.3 10.7 24 24 24s24-10.7 24-24l0-176zm112 0c0-13.3-10.7-24-24-24s-24 10.7-24 24l0 176c0 13.3 10.7 24 24 24s24-10.7 24-24l0-176z" />
+                            </svg>
+                        </button>
+                    </div>
+
+                </div>
+                <p class="font-normal text-[#64748B] text-sm mt-5">Seattle, WA
+                    •
+                    Full-time
+                    •
+                    $140,000 - $190,000</p>
+                <button class="no-btn btn font-medium text-[#002C5C] bg-[#EEF4FF] mt-5 text-sm border-none">
+                    NOT APPLIED
+                </button>
+                <p class="font-normal text-[#323B49] text-sm mt-2">Design and maintain scalable backend systems using
+                    Python and AWS. Work with modern DevOps practices and cloud infrastructure.</p>
+                <div class="buttons grid grid-flow-col justify-start auto-cols-max gap-2 mt-5">
+                    <button onclick="setInterview(this)"
+                        class="interview-btn btn hover:bg-[#10B981] hover:text-white border border-[#10B981] text-[#10B981] font-semibold px-3 bg-white">INTERVIEW</button>
+                    <button onclick="setReject(this)"
+                        class="btn hover:bg-[#EF4444] hover:text-white border border-[#EF4444] text-[#EF4444] font-semibold px-3 bg-white">REJECTED</button>
+                </div>
+            </div>
+            <div class="job bg-white p-6 mt-4 rounded-lg">
+                <div class="job-description flex justify-between items-end align-middle">
+                    <div class="job-title">
+                        <h3 class="text-[#002C5C] font-semibold text-lg">Innovation Labs</h3>
+                        <p class="font-normal text-[#64748B] text-base">UI/UX Engineer</p>
+                    </div>
+
+                    <!-- delete button -->
+                    <div class="delete">
+                        <button onclick="deleteJob(this)" class="btn btn-circle bg-white">
+                            <svg xmlns="http://www.w3.org/2000/svg" height="14" width="12.25"
+                                viewBox="0 0 448 512"><!--!Font Awesome Free v7.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free Copyright 2026 Fonticons, Inc.-->
+                                <path fill="#64748b"
+                                    d="M166.2-16c-13.3 0-25.3 8.3-30 20.8L120 48 24 48C10.7 48 0 58.7 0 72S10.7 96 24 96l400 0c13.3 0 24-10.7 24-24s-10.7-24-24-24l-96 0-16.2-43.2C307.1-7.7 295.2-16 281.8-16L166.2-16zM32 144l0 304c0 35.3 28.7 64 64 64l256 0c35.3 0 64-28.7 64-64l0-304-48 0 0 304c0 8.8-7.2 16-16 16L96 464c-8.8 0-16-7.2-16-16l0-304-48 0zm160 72c0-13.3-10.7-24-24-24s-24 10.7-24 24l0 176c0 13.3 10.7 24 24 24s24-10.7 24-24l0-176zm112 0c0-13.3-10.7-24-24-24s-24 10.7-24 24l0 176c0 13.3 10.7 24 24 24s24-10.7 24-24l0-176z" />
+                            </svg>
+                        </button>
+                    </div>
+
+                </div>
+                <p class="font-normal text-[#64748B] text-sm mt-5">Austin, TX
+                    •
+                    Full-time
+                    •
+                    $110,000 - $150,000</p>
+                <button class="no-btn btn font-medium text-[#002C5C] bg-[#EEF4FF] mt-5 text-sm border-none">
+                    NOT APPLIED
+                </button>
+                <p class="font-normal text-[#323B49] text-sm mt-2">Create beautiful and functional user interfaces for
+                    our suite of products. Strong design skills and frontend development expertise required.</p>
+                <div class="buttons grid grid-flow-col justify-start auto-cols-max gap-2 mt-5">
+                    <button onclick="setInterview(this)"
+                        class="interview-btn btn hover:bg-[#10B981] hover:text-white border border-[#10B981] text-[#10B981] font-semibold px-3 bg-white">INTERVIEW</button>
+                    <button onclick="setReject(this)"
+                        class="btn hover:bg-[#EF4444] hover:text-white border border-[#EF4444] text-[#EF4444] font-semibold px-3 bg-white">REJECTED</button>
+                </div>
+            </div>
+            <div class="job bg-white p-6 mt-4 rounded-lg">
+                <div class="job-description flex justify-between items-end align-middle">
+                    <div class="job-title">
+                        <h3 class="text-[#002C5C] font-semibold text-lg">MegaCorp Solutions</h3>
+                        <p class="font-normal text-[#64748B] text-base">JavaScript Developer</p>
+                    </div>
+
+                    <!-- delete button -->
+                    <div class="delete">
+                        <button onclick="deleteJob(this)" class="btn btn-circle bg-white">
+                            <svg xmlns="http://www.w3.org/2000/svg" height="14" width="12.25"
+                                viewBox="0 0 448 512"><!--!Font Awesome Free v7.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free Copyright 2026 Fonticons, Inc.-->
+                                <path fill="#64748b"
+                                    d="M166.2-16c-13.3 0-25.3 8.3-30 20.8L120 48 24 48C10.7 48 0 58.7 0 72S10.7 96 24 96l400 0c13.3 0 24-10.7 24-24s-10.7-24-24-24l-96 0-16.2-43.2C307.1-7.7 295.2-16 281.8-16L166.2-16zM32 144l0 304c0 35.3 28.7 64 64 64l256 0c35.3 0 64-28.7 64-64l0-304-48 0 0 304c0 8.8-7.2 16-16 16L96 464c-8.8 0-16-7.2-16-16l0-304-48 0zm160 72c0-13.3-10.7-24-24-24s-24 10.7-24 24l0 176c0 13.3 10.7 24 24 24s24-10.7 24-24l0-176zm112 0c0-13.3-10.7-24-24-24s-24 10.7-24 24l0 176c0 13.3 10.7 24 24 24s24-10.7 24-24l0-176z" />
+                            </svg>
+                        </button>
+                    </div>
+
+                </div>
+                <p class="font-normal text-[#64748B] text-sm mt-5">New York, NY
+                    •
+                    Full-time
+                    •
+                    $130,000 - $170,00</p>
+                <button class="no-btn btn font-medium text-[#002C5C] bg-[#EEF4FF] mt-5 text-sm border-none">
+                    NOT APPLIED
+                </button>
+                <p class="font-normal text-[#323B49] text-sm mt-2">Build enterprise applications with JavaScript and
+                    modern frameworks. We offer competitive compensation, health insurance, and professional development
+                    opportunities.</p>
+                <div class="buttons grid grid-flow-col justify-start auto-cols-max gap-2 mt-5">
+                    <button onclick="setInterview(this)"
+                        class="interview-btn btn hover:bg-[#10B981] hover:text-white border border-[#10B981] text-[#10B981] font-semibold px-3 bg-white">INTERVIEW</button>
+                    <button onclick="setReject(this)"
+                        class="btn hover:bg-[#EF4444] hover:text-white border border-[#EF4444] text-[#EF4444] font-semibold px-3 bg-white">REJECTED</button>
+                </div>
+            </div>
+            <div class="job bg-white p-6 mt-4 rounded-lg">
+                <div class="job-description flex justify-between items-end align-middle">
+                    <div class="job-title">
+                        <h3 class="text-[#002C5C] font-semibold text-lg">StartupXYZ</h3>
+                        <p class="font-normal text-[#64748B] text-base">Full Stack Engineer</p>
+                    </div>
+
+                    <!-- delete button -->
+                    <div class="delete">
+                        <button onclick="deleteJob(this)" class="btn btn-circle bg-white">
+                            <svg xmlns="http://www.w3.org/2000/svg" height="14" width="12.25"
+                                viewBox="0 0 448 512"><!--!Font Awesome Free v7.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free Copyright 2026 Fonticons, Inc.-->
+                                <path fill="#64748b"
+                                    d="M166.2-16c-13.3 0-25.3 8.3-30 20.8L120 48 24 48C10.7 48 0 58.7 0 72S10.7 96 24 96l400 0c13.3 0 24-10.7 24-24s-10.7-24-24-24l-96 0-16.2-43.2C307.1-7.7 295.2-16 281.8-16L166.2-16zM32 144l0 304c0 35.3 28.7 64 64 64l256 0c35.3 0 64-28.7 64-64l0-304-48 0 0 304c0 8.8-7.2 16-16 16L96 464c-8.8 0-16-7.2-16-16l0-304-48 0zm160 72c0-13.3-10.7-24-24-24s-24 10.7-24 24l0 176c0 13.3 10.7 24 24 24s24-10.7 24-24l0-176zm112 0c0-13.3-10.7-24-24-24s-24 10.7-24 24l0 176c0 13.3 10.7 24 24 24s24-10.7 24-24l0-176z" />
+                            </svg>
+                        </button>
+                    </div>
+
+                </div>
+                <p class="font-normal text-[#64748B] text-sm mt-5">Remote
+                    •
+                    Full-time
+                    •
+                    $120,000 - $160,000</p>
+                <button class="no-btn btn font-medium text-[#002C5C] bg-[#EEF4FF] mt-5 text-sm border-none">
+                    NOT APPLIED
+                </button>
+                <p class="font-normal text-[#323B49] text-sm mt-2">Join our fast-growing startup and work on our core
+                    platform. Experience with Node.js and React required. Great benefits and equity package included.
+                </p>
+                <div class="buttons grid grid-flow-col justify-start auto-cols-max gap-2 mt-5">
+                    <button onclick="setInterview(this)"
+                        class="interview-btn btn hover:bg-[#10B981] hover:text-white border border-[#10B981] text-[#10B981] font-semibold px-3 bg-white">INTERVIEW</button>
+                    <button onclick="setReject(this)"
+                        class="btn hover:bg-[#EF4444] hover:text-white border border-[#EF4444] text-[#EF4444] font-semibold px-3 bg-white">REJECTED</button>
+                </div>
+            </div>
+            <div class="job bg-white p-6 mt-4 rounded-lg">
+                <div class="job-description flex justify-between items-end align-middle">
+                    <div class="job-title">
+                        <h3 class="text-[#002C5C] font-semibold text-lg">TechCorp Industries</h3>
+                        <p class="font-normal text-[#64748B] text-base">Senior Frontend Developer</p>
+                    </div>
+
+                    <!-- delete button -->
+                    <div class="delete">
+                        <button onclick="deleteJob(this)" class="btn btn-circle bg-white">
+                            <svg xmlns="http://www.w3.org/2000/svg" height="14" width="12.25"
+                                viewBox="0 0 448 512"><!--!Font Awesome Free v7.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free Copyright 2026 Fonticons, Inc.-->
+                                <path fill="#64748b"
+                                    d="M166.2-16c-13.3 0-25.3 8.3-30 20.8L120 48 24 48C10.7 48 0 58.7 0 72S10.7 96 24 96l400 0c13.3 0 24-10.7 24-24s-10.7-24-24-24l-96 0-16.2-43.2C307.1-7.7 295.2-16 281.8-16L166.2-16zM32 144l0 304c0 35.3 28.7 64 64 64l256 0c35.3 0 64-28.7 64-64l0-304-48 0 0 304c0 8.8-7.2 16-16 16L96 464c-8.8 0-16-7.2-16-16l0-304-48 0zm160 72c0-13.3-10.7-24-24-24s-24 10.7-24 24l0 176c0 13.3 10.7 24 24 24s24-10.7 24-24l0-176zm112 0c0-13.3-10.7-24-24-24s-24 10.7-24 24l0 176c0 13.3 10.7 24 24 24s24-10.7 24-24l0-176z" />
+                            </svg>
+                        </button>
+                    </div>
+
+                </div>
+                <p class="font-normal text-[#64748B] text-sm mt-5">San Francisco, CA
+                    •
+                    Full-time
+                    •
+                    $130,000 - $175,000</p>
+                <button class="no-btn btn font-medium text-[#002C5C] bg-[#EEF4FF] mt-5 text-sm border-none">
+                    NOT APPLIED
+                </button>
+                <p class="font-normal text-[#323B49] text-sm mt-2">We are looking for an experienced Frontend Developer
+                    to build scalable web applications using React and TypeScript. You will work with a talented team on
+                    cutting-edge projects.
+                </p>
+                <div class="buttons grid grid-flow-col justify-start auto-cols-max gap-2 mt-5">
+                    <button onclick="setInterview(this)"
+                        class="interview-btn btn hover:bg-[#10B981] hover:text-white border border-[#10B981] text-[#10B981] font-semibold px-3 bg-white">INTERVIEW</button>
+                    <button onclick="setReject(this)"
+                        class="btn hover:bg-[#EF4444] hover:text-white border border-[#EF4444] text-[#EF4444] font-semibold px-3 bg-white">REJECTED</button>
+                </div>
+            </div>
+        </div>
+    </section>
     
     <script src="js/script.js"></script>
 </body>
