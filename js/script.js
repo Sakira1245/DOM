@@ -40,3 +40,61 @@ function deleteJob(btn) {
         jobsContainer.classList.remove('hidden');
     }
 }
+
+const interviewBtn = document.getElementById('interview-btn');
+const allBtn = document.getElementById('all-btn');
+const rejectBtn = document.getElementById('reject-btn');
+const jobs = document.getElementsByClassName('job');
+let activeTab = 'all';
+
+function interviewStatus() {
+    activeTab = 'interview';
+    interviewBtn.classList.add('all');
+    allBtn.classList.add('transparent');
+    rejectBtn.classList.remove('all');
+
+    // hide jobs
+    for (let i = 0; i < jobs.length; i++) {
+        jobs[i].style.display = 'none';
+
+    }
+
+    // show only interview jobs
+    for (let i = 0; i < jobs.length; i++) {
+        const status = jobs[i].querySelector('.no-btn').innerText;
+        if (status === 'INTERVIEW') {
+            jobs[i].style.display = 'block';
+        }
+    }
+
+}
+
+function rejectStatus() {
+    activeTab = 'rejected';
+    interviewBtn.classList.remove('all');
+    allBtn.classList.add('transparent');
+    rejectBtn.classList.add('all');
+
+    // hide jobs
+    for (let i = 0; i < jobs.length; i++) {
+        jobs[i].style.display = 'none';
+
+    }
+
+    // show only interview jobs
+    for (let i = 0; i < jobs.length; i++) {
+        const status = jobs[i].querySelector('.no-btn').innerText;
+        if (status === 'REJECTED') {
+            jobs[i].style.display = 'block';
+        }
+    }
+}
+
+function allStatus() {
+    rejectBtn.classList.remove('all');
+    interviewBtn.classList.remove('all');
+    allBtn.classList.remove('transparent');
+    for (let i = 0; i < jobs.length; i++) {
+        jobs[i].style.display = 'block';
+    }
+}
