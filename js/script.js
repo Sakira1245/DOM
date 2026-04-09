@@ -122,3 +122,26 @@ function setInterview(btn) {
         rejectStatus();
     }
 }
+
+// reject count
+let rejectCount = 0;
+
+function setReject(btn) {
+    const card = btn.closest("div").previousElementSibling.previousElementSibling;
+    // status reject -> do nothing
+    if (card.innerText === "REJECTED") return;
+    // status interview -> 
+    if (card.innerText === "INTERVIEW") {
+        interviewCount--;
+        document.getElementById('interview-count').innerText = interviewCount;
+    }
+    card.innerText = "REJECTED";
+    card.style.backgroundColor = "#FCBFBF";
+    card.style.color = "#EF4444";
+
+    rejectCount++;
+    document.getElementById('rejected-count').innerText = rejectCount;
+    if (activeTab === 'interview') {
+        interviewStatus();
+    }
+}
