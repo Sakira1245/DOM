@@ -3,9 +3,54 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Job Application Tracker</title>
+    <title>Job Tracker</title>
+    <link rel="shortcut icon" href="favicon.ico" type="image/x-icon">
+    <link href="https://cdn.jsdelivr.net/npm/daisyui@5" rel="stylesheet" type="text/css" />
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Geist:wght@100..900&display=swap" rel="stylesheet">
 </head>
-<body>
+<style>
+    .geist {
+        font-family: "Geist", sans-serif;
+        font-optical-sizing: auto;
+    }
+
+    .all {
+        background-color: #3B82F6;
+        font-weight: 600;
+        color: white;
+    }
+
+    .transparent {
+        background-color: white;
+        font-weight: 500;
+        color: #64748B;
+    }
+</style>
+<body class="bg-[#F8FAFC] geist">
+     <!-- cards section + mobile responsive -->
+    <section class="job-application-tracker mx-auto container pt-[60px] sm:px-6 px-6">
+        <h1 class="text-[#002C5C] font-bold text-3xl leading-8">Job Application Tracker</h1>
+        <div class="job-cards grid sm:grid-cols-1 md:grid-cols-3 gap-4 mt-5">
+            <div class="total-job bg-white p-5 rounded-lg border border-[#F1F2F4]">
+                <h3 class="text-[#323B49] font-medium mb-2">Total</h3>
+                <p class="text-[#002C5C] font-bold text-2xl"> <span id="total-count">8</span></p>
+            </div>
+
+            <div class="interview bg-white p-5 rounded-lg border border-[#F1F2F4]">
+                <h3 class="text-[#323B49] font-medium mb-2">Interview</h3>
+                <p class="text-[#10B981] font-bold text-2xl"><span id="interview-count">0</span></p>
+            </div>
+
+            <div class="rejected bg-white p-5 rounded-lg border border-[#F1F2F4]">
+                <h3 class="text-[#323B49] font-medium mb-2">Rejected</h3>
+                <p class="text-[#EF4444] font-bold text-2xl"><span id="rejected-count">0</span></p>
+            </div>
+        </div>
+    </section>
     
+    <script src="js/script.js"></script>
 </body>
 </html>
