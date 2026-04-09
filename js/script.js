@@ -98,3 +98,27 @@ function allStatus() {
         jobs[i].style.display = 'block';
     }
 }
+
+// interview count
+let interviewCount = 0;
+
+function setInterview(btn) {
+    const card = btn.closest("div").previousElementSibling.previousElementSibling;
+    // status interview-> do nothing
+    if (card.innerText === "INTERVIEW") return;
+    // status if reject
+    if (card.innerText === "REJECTED") {
+        rejectCount--;
+        document.getElementById('rejected-count').innerText = rejectCount;
+    }
+
+    card.innerText = "INTERVIEW";
+    card.style.backgroundColor = "#D5FFDF";
+    card.style.color = "#10B981";
+
+    interviewCount++;
+    document.getElementById('interview-count').innerText = interviewCount;
+    if (activeTab === 'rejected') {
+        rejectStatus();
+    }
+}
